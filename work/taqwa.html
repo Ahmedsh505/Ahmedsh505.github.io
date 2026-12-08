@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171815">
+  <title>Taqwa — Ahmed Sherif</title>
+  <meta name="description" content="A private Arabic worship tracker for web and Android, built with shared TypeScript logic and offline synchronization.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Taqwa — Ahmed Sherif">
+  <meta property="og:description" content="A private Arabic worship tracker for web and Android, built with shared TypeScript logic and offline synchronization.">
+  <link rel="icon" href="../assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../portfolio.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a class="brand" href="../index.html" aria-label="Ahmed Sherif, home"><span class="monogram" aria-hidden="true">as.</span><span class="brand-name">Ahmed Sherif</span></a>
+    <nav aria-label="Main navigation"><a href="../index.html#about">About</a><a href="../index.html#skills">Skills</a><a href="../index.html#work">Work</a><a class="nav-contact" href="../index.html#contact">Contact</a></nav>
+  </div></header>
+  <main id="main" class="case-page">
+    <article>
+      <header class="case-head wrap">
+        <a class="back-link" href="../index.html#work">All selected work</a>
+        <p class="eyebrow">Personal project · Web &amp; Android</p>
+        <h1>Taqwa<span class="period">.</span></h1>
+        <p class="case-deck">I built a private Arabic worship tracker with a Next.js web app and an Android app. Both use the same rules for a day in Cairo, even when someone records an entry offline.</p>
+        <a class="text-link jump-proof" href="#sync-example">Explore the offline example</a>
+        <dl class="case-meta"><div><dt>My role</dt><dd>Web and mobile developer</dd></div><div><dt>Platforms</dt><dd>Web · Android</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
+      </header>
+      <div class="wrap taqwa-art taqwa-banner" aria-hidden="true"><div class="arch arch-outer"></div><div class="arch arch-inner"></div><span lang="ar" dir="rtl">تقوى</span></div>
+      <div class="wrap case-body">
+        <aside class="case-aside"><p class="eyebrow">Technology</p><p>Next.js · TypeScript · Expo · React Native · Supabase · PostgreSQL</p></aside>
+        <div class="story">
+          <section><h2>One day across two devices</h2><p>The web and Android clients share date and prayer logic. An entry belongs to a particular day in Cairo. That rule also applies when a phone loses its connection just before midnight.</p></section>
+          <section><h2>What if the network drops?</h2><p>The Android app saves the intended completion state on the device. On reconnect, it checks the stored server value before applying the change. A retry can safely repeat the request when an earlier response goes missing.</p></section>
+          <section class="sync-lab" id="sync-example" aria-labelledby="lab-heading">
+            <h2 id="lab-heading">An offline entry at midnight</h2>
+            <p>A sample entry is marked complete at 11:58 p.m. in Cairo. If the device reconnects that day, the update can sync. After midnight, the day-bound update expires so it cannot land on tomorrow’s record.</p>
+            <div class="lab-controls" hidden><p class="lab-prompt">Choose when the phone reconnects.</p><div class="lab-actions" role="group" aria-label="Reconnection time"><button type="button" class="button" data-reconnect="today" aria-pressed="false">11:59 p.m. today</button><button type="button" class="button" data-reconnect="tomorrow" aria-pressed="false">12:03 a.m. tomorrow</button></div><output class="lab-result" aria-live="polite">Sample entry queued on device.</output></div>
+          </section>
+          <section><h2>Keeping personal activity private</h2><p>The web and mobile clients use authenticated sessions. PostgreSQL enforces access rules for shared records. The walkthrough above uses a fictional entry and runs entirely in your browser.</p></section>
+        </div>
+      </div>
+    </article>
+    <section class="more-work"><div class="wrap more-inner"><div><p class="eyebrow">Next case study</p><h2><a href="smart-parking.html">Smart Parking</a></h2></div><a class="button primary" href="../index.html#contact">Contact Ahmed</a></div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><span>© 2026 Ahmed Sherif</span><div><a href="https://github.com/Ahmedsh505">GitHub</a><a href="https://www.linkedin.com/in/a7med-sherif">LinkedIn</a><a href="#top">Back to top</a></div></div></footer>
+</body>
+</html>

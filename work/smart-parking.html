@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171815">
+  <title>Smart Parking Management System — Ahmed Sherif</title>
+  <meta name="description" content="A guard needs to know which vehicle is leaving and whether its exit needs review. I built the backend that brings the camera feed, parking session, and guard dashboard into the same workflow.">
+  <meta property="og:title" content="Smart Parking Management System — Ahmed Sherif">
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="A guard needs to know which vehicle is leaving and whether its exit needs review. I built the backend that brings the camera feed, parking session, and guard dashboard into the same workflow.">
+  <link rel="icon" href="../assets/mark.png" type="image/png">
+  <link rel="preload" href="../assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a class="brand" href="../index.html" aria-label="Ahmed Sherif, home"><span class="monogram" aria-hidden="true">as.</span><span class="brand-name">Ahmed Sherif</span></a>
+    <nav aria-label="Main navigation"><a href="../index.html#about">About</a><a href="../index.html#skills">Skills</a><a href="../index.html#work">Work</a><a class="nav-contact" href="../index.html#contact">Contact</a></nav>
+  </div></header>
+  <main id="main" class="case-page">
+    <article>
+      <header class="case-head wrap">
+        <a class="back-link" href="../index.html#work">All selected work</a>
+        <p class="eyebrow">Real-time systems</p>
+        <h1>Smart Parking Management System<span class="period">.</span></h1>
+        <p class="case-deck">A guard needs to know which vehicle is leaving and whether its exit needs review. I built the backend that brings the camera feed, parking session, and guard dashboard into the same workflow.</p>
+        <dl class="case-meta">
+          <div><dt>My role</dt><dd>Backend developer &amp; AI team member</dd></div>
+          <div><dt>Context</dt><dd>Graduation project · Team of five</dd></div>
+          <div><dt>Timeline</dt><dd>Oct 2025 – Jul 2026</dd></div>
+        </dl>
+      </header>
+      <div class="wrap case-banner"><img src="../assets/parking.webp" srcset="../assets/parking-small.webp 640w, ../assets/parking.webp 1580w" sizes="90vw" width="1580" height="632" alt="Concept illustration of a barrier at a parking entrance."></div>
+      <div class="wrap case-body">
+        <aside class="case-aside"><p class="eyebrow">Technology</p><p>C# · ASP.NET Core 10 · SQL Server · EF Core · SignalR · ONNX Runtime</p></aside>
+        <div class="story">
+          <section><h2>When is a camera frame good enough?</h2><p>A car can first appear at the back of a queue, too far away for a usable plate image. I wrote a capture gate that waits until the vehicle is close enough, scores candidate frames, and keeps the strongest crops for recognition. A time limit also lets a moving vehicle progress through the workflow.</p></section>
+          <section class="sequence"><h2>From camera to guard</h2><ol><li><strong>Capture</strong><span>Select a usable frame of the vehicle at the gate.</span></li><li><strong>Match</strong><span>Look up the parking session and compare the exit observation with the entry record.</span></li><li><strong>Notify</strong><span>Send the result to the guard’s dashboard through SignalR.</span></li></ol></section>
+          <section><h2>My contribution</h2><p>I built the complete .NET backend, including the entry and exit APIs, occupancy tracking, authentication, runtime settings, and real-time notifications. I worked with the AI team on datasets, training, ONNX conversion, and integrating the models into the backend.</p></section>
+          <section><h2>Testing the exit alert</h2><p>Our team ran a staged gate test with a real vehicle. We deliberately changed the driver for the exit check and observed the mismatch alert reach the guard. That exercise tested the path from recognition through to the guard’s screen.</p></section>
+        </div>
+      </div>
+    </article>
+    <section class="more-work"><div class="wrap more-inner"><div><p class="eyebrow">Next case study</p><h2><a href="entertainia.html">Entertainia</a></h2></div><a class="button primary" href="../index.html#contact">Contact Ahmed</a></div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><span>© 2026 Ahmed Sherif</span><div><a href="https://github.com/Ahmedsh505">GitHub</a><a href="https://www.linkedin.com/in/a7med-sherif">LinkedIn</a><a href="#top">Back to top</a></div></div></footer>
+</body>
+</html>
