@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171815">
   <title>Yathrib — Ahmed Sherif</title>
-  <meta name="description" content="Ahmed Sherif’s live Arabic and English perfume store for an Egyptian client, from fragrance discovery in Next.js to order handling in .NET.">
+  <meta name="description" content="How Ahmed Sherif built the .NET catalog and checkout APIs for Yathrib, an Egyptian perfume store in Arabic and English.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Yathrib — Ahmed Sherif">
-  <meta property="og:description" content="Ahmed Sherif’s live Arabic and English perfume store for an Egyptian client, from fragrance discovery in Next.js to order handling in .NET.">
+  <meta property="og:description" content="How Ahmed Sherif built the .NET catalog and checkout APIs for Yathrib, an Egyptian perfume store in Arabic and English.">
   <link rel="icon" href="../assets/mark.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
 
@@ -25,24 +25,24 @@
         <a class="back-link" href="../index.html#work">All selected work</a>
         <p class="eyebrow">Live client storefront</p>
         <h1>Yathrib<span class="period">.</span></h1>
-        <p class="case-deck">A perfume shopper needs more than a bottle photo. I built Yathrib for an Egyptian client so customers can explore fragrance notes, choose a size, and place an order in Arabic or English.</p>
+        <p class="case-deck">A shopper taps “Place order” twice on a slow connection. The store should receive one order. I built the .NET backend that handles this for Yathrib, a live Egyptian perfume store.</p>
         <div class="evidence-links"><a class="button primary" href="https://yathrib.net/en">Visit live store</a><a class="text-link" href="#engineering">Read the engineering notes</a></div>
-        <dl class="case-meta"><div><dt>My role</dt><dd>Full-stack developer</dd></div><div><dt>Client work</dt><dd>Bilingual perfume commerce</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
+        <dl class="case-meta"><div><dt>My role</dt><dd>.NET backend developer</dd></div><div><dt>Client work</dt><dd>Bilingual perfume commerce</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
       </header>
       <section class="wrap gallery" id="storefront" aria-labelledby="gallery-title">
         <h2 id="gallery-title">The live storefront</h2><p class="body-copy">Open the English desktop view or the Arabic mobile view to visit that version of the store.</p>
         <div class="gallery-pair"><a href="https://yathrib.net/en"><img src="../assets/yathrib-store-desktop.webp" width="1800" height="1125" alt="Visit Yathrib’s English storefront, shown on desktop" loading="lazy"></a><a href="https://yathrib.net/ar"><img src="../assets/yathrib-store-mobile.webp" width="585" height="1266" alt="Visit Yathrib’s Arabic storefront, shown on mobile" loading="lazy"></a></div>
       </section>
       <div class="wrap case-body" id="engineering">
-        <aside class="case-aside"><p class="eyebrow">Technology</p><p>Next.js · React · TypeScript · C# · ASP.NET Core 10 · EF Core · SQL Server</p></aside>
+        <aside class="case-aside"><p class="eyebrow">Technology</p><p>C# · ASP.NET Core 10 · EF Core · SQL Server</p></aside>
         <div class="story">
-          <section><h2>Choosing a scent online</h2><p>A shopper can explore scent families and notes, compare bottle sizes, and see prices in Egyptian pounds. I built the experience in both reading directions. In Arabic, even the price filter understands Arabic-Indic digits.</p><a class="text-link" href="https://yathrib.net/en/perfumes/stronger-with-you-intensely">Explore a fragrance and its bottle sizes</a></section>
+          <section><h2>Choosing a scent online</h2><p>A shopper can explore scent families and notes, compare bottle sizes, and see prices in Egyptian pounds. The store supports Arabic and English. The Arabic price filter also accepts Arabic-Indic digits.</p><a class="text-link" href="https://yathrib.net/en/perfumes/stronger-with-you-intensely">Explore a fragrance and its bottle sizes</a></section>
           <section class="sequence"><h2>Keeping an order consistent</h2><ol>
             <li><strong>Capture the selection</strong><span>The storefront carries the chosen size and quantity into guest checkout.</span></li>
             <li><strong>Keep the agreed price</strong><span>The backend saves the accepted price, options, and policy with the order. Later catalog edits preserve that purchase record.</span></li>
             <li><strong>Handle a repeated submission</strong><span>If the same checkout request arrives again with its original request key, the service returns the existing result.</span></li>
           </ol></section>
-          <section><h2>My contribution</h2><p>I built the bilingual storefront and the .NET commerce services behind its catalog and checkout. The interface helps someone choose a fragrance. The backend gives the store a consistent order to review before preparation.</p></section>
+          <section><h2>My contribution</h2><p>I built the catalog and checkout APIs in ASP.NET Core and used EF Core with SQL Server to store orders. I used AI to implement the bilingual frontend in Next.js, React and TypeScript.</p></section>
         </div>
       </div>
 

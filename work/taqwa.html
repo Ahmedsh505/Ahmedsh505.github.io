@@ -25,13 +25,13 @@
         <a class="back-link" href="../index.html#work">All selected work</a>
         <p class="eyebrow">Personal project · Web &amp; Android</p>
         <h1>Taqwa<span class="period">.</span></h1>
-        <p class="case-deck">I built a private Arabic worship tracker with a Next.js web app and an Android app. Both use the same rules for a day in Cairo, even when someone records an entry offline.</p>
+        <p class="case-deck">Taqwa is my private Arabic worship tracker. Its web and Android apps use the same rules for a day in Cairo, even when someone records an entry offline.</p>
         <a class="text-link jump-proof" href="#sync-example">Explore the offline example</a>
-        <dl class="case-meta"><div><dt>My role</dt><dd>Web and mobile developer</dd></div><div><dt>Platforms</dt><dd>Web · Android</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
+        <dl class="case-meta"><div><dt>My role</dt><dd>App developer</dd></div><div><dt>Platforms</dt><dd>Web · Android</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
       </header>
       <div class="wrap taqwa-art taqwa-banner" aria-hidden="true"><div class="arch arch-outer"></div><div class="arch arch-inner"></div><span lang="ar" dir="rtl">تقوى</span></div>
       <div class="wrap case-body">
-        <aside class="case-aside"><p class="eyebrow">Technology</p><p>Next.js · TypeScript · Expo · React Native · Supabase · PostgreSQL</p></aside>
+        <aside class="case-aside"><p class="eyebrow">Technology</p><p>Supabase · PostgreSQL · Expo · React Native</p><p>I used AI to implement the frontend with Next.js and TypeScript.</p></aside>
         <div class="story">
           <section><h2>One day across two devices</h2><p>The web and Android clients share date and prayer logic. An entry belongs to a particular day in Cairo. That rule also applies when a phone loses its connection just before midnight.</p></section>
           <section><h2>What if the network drops?</h2><p>The Android app saves the intended completion state on the device. On reconnect, it checks the stored server value before applying the change. A retry can safely repeat the request when an earlier response goes missing.</p></section>
