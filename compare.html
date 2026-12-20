@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ahmed Sherif · Portfolio comparison</title>
+<link rel="icon" href="expedition/assets/gamepad.svg" type="image/svg+xml">
+<link rel="stylesheet" href="expedition/style.css">
+<style>
+body{background:#080d28;color:var(--ink);padding:0 clamp(16px,2vw,40px) 32px}
+header,.chooser,.sizes,.tabs,section>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:21px 0;border-bottom:1px solid var(--line)}
+h1{font:400 clamp(34px,3.1vw,56px)/1 var(--display)}
+h2{font-size:17px;letter-spacing:-.015em;font-weight:590}
+a{color:var(--accent);font-weight:560;min-height:44px;display:inline-flex;align-items:center}
+a:hover{text-decoration:underline;text-underline-offset:5px}
+label,small{font-size:14px;color:var(--soft)}
+small{display:block;text-align:center;margin:24px auto 0}
+button,select{min-height:44px;font:550 15px Geist,sans-serif;color:var(--text);background:var(--surface);border:1px solid #6276ac;padding:0 17px;cursor:pointer}
+select{border-radius:0;font-size:16px}
+button:hover,select:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent);color:var(--counter);border-color:var(--accent)}
+.sizes,.tabs{gap:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6vw;justify-content:center;margin:auto}
+section>div:first-child{margin:16px 0 10px}
+.stage{position:relative;overflow:hidden;background:#03082e;outline:1px solid #475783;box-shadow:0 10px 35px #0204157a;color:var(--ink)}
+iframe{display:block;border:0;transform-origin:top left;background:#03082e}
+.tabs{display:none}
+body.phone .pair{max-width:840px;gap:30px}
+body.phone section{max-width:390px;width:100%}
+@media(max-width:940px){
+ .tabs{display:flex;margin-top:18px;justify-content:start}
+ .pair,body.phone .pair{display:block}
+ .pair section{margin-inline:auto}
+ body:not(.first) section:first-child,body.first section:last-child{display:none}
+ .chooser{justify-content:start;gap:10px}
+ header{justify-content:center}
+ h1{text-align:center}
+}
+@media(max-width:480px){.chooser{justify-content:center}.tabs button{flex:1;padding:0 8px}h2,a{font-size:15px}}
+</style></head>
+<body>
+<header>
+ <h1>Portfolio comparison</h1>
+ <div class="chooser">
+ <label for="jump">Show</label>
+ <select id="jump">
+  <option value="">Opening</option>
+  <option value="#about" selected>About</option>
+  <option value="#skills">Skills</option>
+  <option value="#work">Selected work</option>
+  <option value="work/yathrib.html">Yathrib</option>
+  <option value="work/daftar.html">Daftar</option>
+  <option value="work/smart-parking.html">Smart Parking</option>
+  <option value="work/taqwa.html">Taqwa</option>
+  <option value="work/entertainia.html">Entertainia</option>
+  <option value="work/retail.html">Laptop retail</option>
+  <option value="#contact">Contact</option>
+ </select>
+ <div class="sizes" role="group" aria-label="Device size"><button aria-pressed="true">Desktop</button><button aria-pressed="false">Phone</button></div>
+ </div>
+</header>
+<main>
+ <div class="tabs" role="group" aria-label="Portfolio version"><button aria-pressed="false">Current</button><button aria-pressed="true">New preview</button></div>
+ <div class="pair">
+ <section>
+  <div><h2>Current</h2><a target="_blank" rel="noopener" href="./index.html">Open current ↗</a></div>
+  <div class="stage"><iframe title="Current portfolio" src="./index.html#about"></iframe></div>
+ </section>
+ <section>
+  <div><h2>New preview</h2><a target="_blank" rel="noopener" href="expedition/index.html">Open preview ↗</a></div>
+  <div class="stage"><iframe title="New portfolio preview" src="expedition/index.html#about"></iframe></div>
+ </section>
+ </div>
+ <small>Scroll inside either preview. Use the menu above to bring both versions to the same section.</small>
+</main>
+<script>
+const frames=[...document.querySelectorAll('iframe')], links=[...document.querySelectorAll('section a')], jump=document.querySelector('select')
+function change(){
+ const target=jump.value
+ const file=target.startsWith('work/')?target:'index.html'+target
+ const newPage=target==='work/daftar.html'
+ document.querySelector('h2').textContent=newPage?'Current · No Daftar case':'Current'
+ frames.forEach((f,i)=>{
+  const path=i?'expedition/'+file:'./'+(newPage?'index.html#work':file)
+  links[i].href=path
+  f.src=path
+ })
+}
+function resize(){
+ const mobile=document.body.classList.contains('phone')
+ const width=mobile?390:1280,height=mobile?844:820
+ for(const f of frames){
+  const stage=f.parentNode
+  if(!stage.clientWidth)continue
+  const scale=stage.clientWidth/width
+  f.width=width
+  f.height=height
+  f.style.transform='scale('+scale+')'
+  stage.style.height=Math.round(scale*height)+'px'
+ }
+}
+function group(selector,name,index){
+ const pair=document.querySelectorAll(selector+' button')
+ for(const [i,button] of [...pair].entries()) button.onclick=()=>{
+  for(const b of pair)b.setAttribute('aria-pressed',String(b===button))
+  document.body.classList.toggle(name,i===index)
+  resize()
+ }
+}
+group('.sizes','phone',1)
+group('.tabs','first',0)
+if(innerWidth<680)document.querySelector('.sizes button:last-child').click()
+jump.onchange=change
+window.addEventListener('resize',resize)
+resize()
+change()
+</script>
+</body>
+</html>

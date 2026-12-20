@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#03082e">
+ <meta name="robots" content="noindex">
+ <title>Yathrib · Commerce — Ahmed Sherif</title>
+ <meta name="description" content="An Arabic and English perfume store. I built checkout so a shopper can retry a slow request without buying the same bottle twice.">
+ <link rel="icon" href="../assets/gamepad.svg" type="image/svg+xml">
+ <link rel="preload" as="font" type="font/woff2" href="../assets/jersey-10.woff2" crossorigin>
+ <link rel="stylesheet" href="../style.css">
+ <link rel="stylesheet" href="../journey.css">
+ <link rel="stylesheet" href="../case.css">
+ <script src="../journey.js" defer></script>
+ <script src="../demo.js" defer></script>
+</head>
+<body class="case yathrib" id="top" data-demo="yathrib">
+<a class="skip" href="#main">Skip to content</a>
+<header class="trail"><nav class="wrap trail-inner" aria-label="Case navigation">
+ <a href="../index.html" class="brand" aria-label="Ahmed Sherif home"><svg class="pixelpad" viewBox="0 0 26 16" aria-hidden="true"><path fill="#fff0d1" d="M4 1h6v2h6V1h6v2h2v4h1v4h1v4h-2v1h-4v-2h-2v-2H8v2H6v2H2v-1H0v-4h1V7h1V3h2Z"/><path fill="#161536" d="M6 5h2v2h2v2H8v2H6V9H4V7h2Z"/><path fill="#e25936" d="M19 5h2v2h-2zm-3 3h2v2h-2Z"/></svg><span>Ahmed Sherif</span></a>
+ <a href="../index.html#project-yathrib">All projects</a>
+ <a href="#demo">Try it</a>
+ <a href="../index.html#contact">Contact</a>
+</nav></header>
+<main id="main">
+ <article>
+  <header class="splash">
+   <div class="land" aria-hidden="true"></div>
+   <div class="wrap"><div class="title">
+    <p class="eyebrow">Live client store</p>
+    <h1>Yathrib</h1>
+    <p class="hook">Two clicks. One order.</p>
+    <p class="summary">A customer has chosen a perfume, a bottle size and a price. They tap “Place order” and the connection drops. Was the order saved? I designed Yathrib’s checkout to answer that question safely.</p>
+    <div class="choices"><a class="primary" href="#demo"><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 1h3v2h3v2h3v2h3v4h-3v2H9v2H6v2H3Z"/></svg>Try checkout</a>
+    <a class="link" href="https://yathrib.net/en">Visit live store ↗</a></div>
+   </div></div>
+  </header>
+  <dl class="wrap spec"><div><dt>My work</dt><dd>.NET backend and AI-assisted storefront</dd></div><div><dt>Technology</dt><dd>ASP.NET Core 10, EF Core, SQL Server, Next.js</dd></div></dl>
+
+  <section class="demo" id="demo" aria-labelledby="lab">
+   <div class="wrap split">
+    <div>
+     <p class="eyebrow">Interactive example</p>
+     <h2 id="lab">When the connection drops</h2>
+     <p>Place a sample order for a 50 ml bottle. Retry it, or start a new example with a price change.</p>
+     <div class="actions" role="group" aria-label="Try a scenario" hidden>
+       <button type="button" data-action="0">Place order</button><button type="button" data-action="1">Retry request</button><button type="button" data-action="2">Change price</button>
+       <button type="button" class="restart">↺ Reset</button>
+     </div>
+     <p class="disclaimer">Sample data only. This example runs in your browser.</p>
+    </div>
+    <div class="instrument">
+     <div class="rail" aria-hidden="true"><b>Commerce</b><span></span></div>
+     <div class="screen" data-stage="0"><div class="receipt">
+ <div class="stamp">Yathrib <span>Guest checkout</span></div>
+ <div class="line-item"><span class="object"><span class="land"></span></span><div><b>Amber · 50 ml</b><small>One bottle</small></div><strong data-price>EGP 850</strong></div>
+ <div class="tally"><span>Requests <b data-count>0</b></span><span>Orders <b data-orders>0</b></span></div>
+ </div></div>
+     <div class="feedback" role="status" aria-atomic="true"><strong>Quote ready</strong><p>The quoted price is EGP 850. No order has been placed.</p></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="wrap engineer" id="engineering">
+   <div class="split">
+    <div><h2>What the customer agreed to</h2></div>
+    <div><p>A product page can change while someone shops. I give checkout its own versioned quote. It records the items, the price and the delivery terms the customer is reviewing.</p><p>I check that quote again at submission. If a price or stock level changed, I ask for a fresh review. Once the order is accepted, I keep the original terms with it, even when the catalog changes.</p></div>
+   </div>
+   <ol class="pipeline"><li><i aria-hidden="true">01</i><strong>Quote</strong><span>Save the selection and price.</span></li><li><i aria-hidden="true">02</i><strong>Submit</strong><span>Verify that the quote is current.</span></li><li><i aria-hidden="true">03</i><strong>Receipt</strong><span>Return the saved order on a retry.</span></li></ol>
+   <div class="insight">
+    <div class="file"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7 2 12l5 5m10-10 5 5-5 5M14 3l-4 18"/></svg> CheckoutService.cs</div>
+    <div><h3>A retry has a precise meaning</h3><p>A request key identifies the submission. I compare the request contents against the stored operation and check that the caller can access the order. Only the same authorized request gets its result back. A changed quote follows a separate review path.</p><details class="logic"><summary>View pseudocode</summary><pre><code><b>if</b> request.key has a saved result
+  <b>verify</b> owner and request contents
+  <b>return</b> saved result
+
+<b>if</b> quote no longer matches the cart
+  ask the shopper to review it
+<b>else</b>
+  <b>save</b> the order and receipt together</code></pre></details></div>
+   </div>
+  </section>
+  <section class="proof">
+   <div class="wrap split">
+    <div><p class="eyebrow">Project screens</p><h2>The live store</h2><p>I built the catalog and checkout in C# and used AI to implement the bilingual interface in Next.js, React and TypeScript. Customers can explore a scent in either language and choose among bottle sizes priced in Egyptian pounds.</p>
+    <div class="external"><a class="link" href="https://yathrib.net/en">Store in English ↗</a><a class="link" href="https://yathrib.net/ar">Store in Arabic ↗</a></div></div>
+    <div class="screens"><button type="button" data-zoom="../assets/yathrib-store-desktop.webp" aria-label="Enlarge English desktop storefront"><img src="../assets/yathrib-store-desktop.webp" loading="lazy" alt="English desktop storefront"><span aria-hidden="true">+</span></button><button type="button" data-zoom="../assets/yathrib-store-mobile.webp" aria-label="Enlarge Arabic mobile storefront"><img src="../assets/yathrib-store-mobile.webp" loading="lazy" alt="Arabic mobile storefront"><span aria-hidden="true">+</span></button></div>
+   </div>
+  </section>
+ </article>
+ <nav class="next-case" aria-label="Next project">
+   <div class="wrap"><a class="next daftar" href="daftar.html"><span class="mini"><span class="land"></span></span><span><span class="eyebrow">Next project</span><strong>Daftar →</strong></span></a><a class="primary" href="../index.html#contact">Get in touch</a></div>
+ </nav>
+</main>
+<dialog id="picture" aria-label="Project screenshot"><button aria-label="Close screenshot" type="button">×</button><img alt=""></dialog>
+<footer><div class="wrap foot">
+  <span>© 2026 Ahmed Sherif</span>
+  <a href="https://github.com/Ahmedsh505">GitHub <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="https://www.linkedin.com/in/a7med-sherif">LinkedIn <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="#top">Back to top ↑</a>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#03082e">
+ <meta name="robots" content="noindex">
+ <title>Smart Parking · Computer vision — Ahmed Sherif</title>
+ <meta name="description" content="A camera-assisted parking system. I connected vehicle and driver recognition to a guard’s live dashboard.">
+ <link rel="icon" href="../assets/gamepad.svg" type="image/svg+xml">
+ <link rel="preload" as="font" type="font/woff2" href="../assets/jersey-10.woff2" crossorigin>
+ <link rel="stylesheet" href="../style.css">
+ <link rel="stylesheet" href="../journey.css">
+ <link rel="stylesheet" href="../case.css">
+ <script src="../journey.js" defer></script>
+ <script src="../demo.js" defer></script>
+</head>
+<body class="case smart-parking" id="top" data-demo="smart-parking">
+<a class="skip" href="#main">Skip to content</a>
+<header class="trail"><nav class="wrap trail-inner" aria-label="Case navigation">
+ <a href="../index.html" class="brand" aria-label="Ahmed Sherif home"><svg class="pixelpad" viewBox="0 0 26 16" aria-hidden="true"><path fill="#fff0d1" d="M4 1h6v2h6V1h6v2h2v4h1v4h1v4h-2v1h-4v-2h-2v-2H8v2H6v2H2v-1H0v-4h1V7h1V3h2Z"/><path fill="#161536" d="M6 5h2v2h2v2H8v2H6V9H4V7h2Z"/><path fill="#e25936" d="M19 5h2v2h-2zm-3 3h2v2h-2Z"/></svg><span>Ahmed Sherif</span></a>
+ <a href="../index.html#project-smart-parking">All projects</a>
+ <a href="#demo">Try it</a>
+ <a href="../index.html#contact">Contact</a>
+</nav></header>
+<main id="main">
+ <article>
+  <header class="splash">
+   <div class="land" aria-hidden="true"></div>
+   <div class="wrap"><div class="title">
+    <p class="eyebrow">Graduation project</p>
+    <h1>Smart Parking</h1>
+    <p class="hook">Which frame is worth reading?</p>
+    <p class="summary">A camera might spot a car at the back of a queue long before its plate is readable. I built a capture step that waits for a useful view, then passes the strongest images into recognition.</p>
+    <div class="choices"><a class="primary" href="#demo"><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 1h3v2h3v2h3v2h3v4h-3v2H9v2H6v2H3Z"/></svg>Try the gate</a>
+    <a class="link" href="#engineering">How it works ↓</a></div>
+   </div></div>
+  </header>
+  <dl class="wrap spec"><div><dt>My work</dt><dd>Backend & model integration</dd></div><div><dt>Technology</dt><dd>ASP.NET Core 10, ONNX Runtime, SignalR, SQL Server</dd></div></dl>
+
+  <section class="demo" id="demo" aria-labelledby="lab">
+   <div class="wrap split">
+    <div>
+     <p class="eyebrow">Interactive example</p>
+     <h2 id="lab">At the exit gate</h2>
+     <p>Try a distant vehicle, then compare a clear exit frame with the driver on the entry record.</p>
+     <div class="actions" role="group" aria-label="Try a scenario" hidden>
+       <button type="button" data-action="0">Distant car</button><button type="button" data-action="1">Driver matches</button><button type="button" data-action="2">Different driver</button>
+       <button type="button" class="restart">↺ Reset</button>
+     </div>
+     <p class="disclaimer">Sample data only. This example runs in your browser.</p>
+    </div>
+    <div class="instrument">
+     <div class="rail" aria-hidden="true"><b>Computer vision</b><span></span></div>
+     <div class="screen" data-stage="0"><div class="camera"><span class="land"></span><div class="lens"></div><span class="cam">CAM 02 · Exit</span><span class="meter" data-meter>Waiting</span></div></div>
+     <div class="feedback" role="status" aria-atomic="true"><strong>Waiting for a vehicle</strong><p>Compare the three camera scenarios.</p></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="wrap engineer" id="engineering">
+   <div class="split">
+    <div><h2>Choosing a moment to capture</h2></div>
+    <div><p>Taking the first frame is tempting. It also means a distant, blurry plate can become the record used at the exit. I use the size and location of the vehicle in the frame to decide when to start collecting candidates.</p><p>I rank the crops and keep a limit on how long the system can wait. A car that moves through the gate without stopping still needs a decision.</p></div>
+   </div>
+   <ol class="pipeline"><li><i aria-hidden="true">01</i><strong>Capture</strong><span>Find a usable frame.</span></li><li><i aria-hidden="true">02</i><strong>Match</strong><span>Compare the active session.</span></li><li><i aria-hidden="true">03</i><strong>Notify</strong><span>Update the guard via SignalR.</span></li></ol>
+   <div class="insight">
+    <div class="file"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7 2 12l5 5m10-10 5 5-5 5M14 3l-4 18"/></svg> BestShotGate.cs</div>
+    <div><h3>The guard sees the exception</h3><p>I connected recognition to parking sessions, occupancy and a live dashboard. In a staged test with a real vehicle, the driver changed before exit. The mismatch alert reached the guard’s screen.</p><details class="logic"><summary>View pseudocode</summary><pre><code><b>if</b> vehicle is in the capture zone
+  score and keep candidate frames
+
+<b>when</b> capture is ready or wait expires
+  send best crops for recognition
+  <b>compare</b> with the entry session
+  <b>notify</b> the guard of a mismatch</code></pre></details></div>
+   </div>
+  </section>
+  <section class="proof">
+   <div class="wrap split">
+    <div><p class="eyebrow">Implementation</p><h2>What runs behind the camera</h2><p>I built the .NET backend and integrated the models through ONNX Runtime. The illustration and example use fictional data. The real gate exercise involved a vehicle and a guard, so I’ve kept their images and registration details private.</p>
+    </div>
+    <div class="field-notes"><div class="picture"><span class="land" aria-hidden="true"></span></div><div><b>Distance</b><p>Wait for a larger vehicle in the capture area.</p></div><div><b>Sharpness</b><p>Rank potential crops before recognition.</p></div><div><b>Timeout</b><p>Release the best available candidates if the vehicle keeps moving.</p></div></div>
+   </div>
+  </section>
+ </article>
+ <nav class="next-case" aria-label="Next project">
+   <div class="wrap"><a class="next taqwa" href="taqwa.html"><span class="mini"><span class="land"></span></span><span><span class="eyebrow">Next project</span><strong>Taqwa →</strong></span></a><a class="primary" href="../index.html#contact">Get in touch</a></div>
+ </nav>
+</main>
+
+<footer><div class="wrap foot">
+  <span>© 2026 Ahmed Sherif</span>
+  <a href="https://github.com/Ahmedsh505">GitHub <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="https://www.linkedin.com/in/a7med-sherif">LinkedIn <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="#top">Back to top ↑</a>
+</div></footer>
+</body>
+</html>

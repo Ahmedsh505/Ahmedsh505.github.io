@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#03082e">
+ <meta name="robots" content="noindex">
+ <title>Taqwa · Offline sync — Ahmed Sherif</title>
+ <meta name="description" content="A private Arabic worship tracker. I built an offline queue that respects the day in Cairo, even across midnight.">
+ <link rel="icon" href="../assets/gamepad.svg" type="image/svg+xml">
+ <link rel="preload" as="font" type="font/woff2" href="../assets/jersey-10.woff2" crossorigin>
+ <link rel="stylesheet" href="../style.css">
+ <link rel="stylesheet" href="../journey.css">
+ <link rel="stylesheet" href="../case.css">
+ <script src="../journey.js" defer></script>
+ <script src="../demo.js" defer></script>
+</head>
+<body class="case taqwa" id="top" data-demo="taqwa">
+<a class="skip" href="#main">Skip to content</a>
+<header class="trail"><nav class="wrap trail-inner" aria-label="Case navigation">
+ <a href="../index.html" class="brand" aria-label="Ahmed Sherif home"><svg class="pixelpad" viewBox="0 0 26 16" aria-hidden="true"><path fill="#fff0d1" d="M4 1h6v2h6V1h6v2h2v4h1v4h1v4h-2v1h-4v-2h-2v-2H8v2H6v2H2v-1H0v-4h1V7h1V3h2Z"/><path fill="#161536" d="M6 5h2v2h2v2H8v2H6V9H4V7h2Z"/><path fill="#e25936" d="M19 5h2v2h-2zm-3 3h2v2h-2Z"/></svg><span>Ahmed Sherif</span></a>
+ <a href="../index.html#project-taqwa">All projects</a>
+ <a href="#demo">Try it</a>
+ <a href="../index.html#contact">Contact</a>
+</nav></header>
+<main id="main">
+ <article>
+  <header class="splash">
+   <div class="land" aria-hidden="true"></div>
+   <div class="wrap"><div class="title">
+    <p class="eyebrow">Personal · Web & Android</p>
+    <h1>Taqwa</h1>
+    <p class="hook">A minute before midnight</p>
+    <p class="summary">Someone checks off a daily entry while their phone is offline. At midnight, the server rolls over to a new day. I had to decide which updates were still safe to send.</p>
+    <div class="choices"><a class="primary" href="#demo"><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 1h3v2h3v2h3v2h3v4h-3v2H9v2H6v2H3Z"/></svg>Try offline sync</a>
+    <a class="link" href="#engineering">How it works ↓</a></div>
+   </div></div>
+  </header>
+  <dl class="wrap spec"><div><dt>My work</dt><dd>AI-assisted web and Android development</dd></div><div><dt>Technology</dt><dd>TypeScript, Expo, React Native, PostgreSQL, Supabase</dd></div></dl>
+
+  <section class="demo" id="demo" aria-labelledby="lab">
+   <div class="wrap split">
+    <div>
+     <p class="eyebrow">Interactive example</p>
+     <h2 id="lab">Reconnect the phone</h2>
+     <p>A sample entry was marked complete at 11:58 pm in Cairo. Choose when the connection returns.</p>
+     <div class="actions" role="group" aria-label="Try a scenario" hidden>
+       <button type="button" data-action="0">11:59 pm</button><button type="button" data-action="1">12:03 am</button><button type="button" data-action="2">Reply lost</button>
+       <button type="button" class="restart">↺ Reset</button>
+     </div>
+     <p class="disclaimer">Sample data only. This example runs in your browser.</p>
+    </div>
+    <div class="instrument">
+     <div class="rail" aria-hidden="true"><b>Offline sync</b><span></span></div>
+     <div class="screen" data-stage="0"><div class="clock"><span class="land"></span><b data-time>11:58 <small>pm</small></b><span>Cairo, Egypt</span></div></div>
+     <div class="feedback" role="status" aria-atomic="true"><strong>Saved offline</strong><p>The phone has queued a checkmark for today.</p></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="wrap engineer" id="engineering">
+   <div class="split">
+    <div><h2>A checkmark can travel twice</h2></div>
+    <div><p>The phone can lose a reply after the server has already saved an entry. Sending “toggle” again would undo the user’s work. I queue the intended state, such as “completed”, and compare it with the server when the phone reconnects.</p><p>A daily completion has a second constraint. The server uses today’s date in Cairo, so a late write could land on tomorrow’s record. I expire day-bound updates at that boundary.</p></div>
+   </div>
+   <ol class="pipeline"><li><i aria-hidden="true">01</i><strong>Device</strong><span>Save the intended state.</span></li><li><i aria-hidden="true">02</i><strong>Queue</strong><span>Check the Cairo date.</span></li><li><i aria-hidden="true">03</i><strong>Server</strong><span>Write only if the value differs.</span></li></ol>
+   <div class="insight">
+    <div class="file"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7 2 12l5 5m10-10 5 5-5 5M14 3l-4 18"/></svg> queue.ts</div>
+    <div><h3>Different updates need different clocks</h3><p>A daily checkmark expires because the server assigns the current day. A note carries its own date. Keeping these operations separate lets the queue handle a lost response without applying a checkmark to the wrong day.</p><details class="logic"><summary>View pseudocode</summary><pre><code><b>if</b> the entry is locked to a day
+  <b>if</b> entry.day differs from Cairo today
+    <b>expire</b> the queued update
+
+<b>if</b> server value differs from desired value
+  <b>write</b> the desired value
+<b>remove</b> the completed operation</code></pre></details></div>
+   </div>
+  </section>
+  <section class="proof">
+   <div class="wrap split">
+    <div><p class="eyebrow">Implementation</p><h2>Personal records stay personal</h2><p>I shared date and prayer logic across web and Android. Authenticated sessions and PostgreSQL access rules limit what each person can read. The example on this page runs locally and never connects to personal records.</p>
+    </div>
+    <div class="field-notes"><div class="picture"><span class="land" aria-hidden="true"></span></div><div><b>Shared clock</b><p>Web and Android agree on the day in Cairo.</p></div><div><b>Local queue</b><p>An offline operation carries the intended value.</p></div><div><b>Account boundary</b><p>Database access rules limit records to the signed-in user.</p></div></div>
+   </div>
+  </section>
+ </article>
+ <nav class="next-case" aria-label="Next project">
+   <div class="wrap"><a class="next entertainia" href="entertainia.html"><span class="mini"><span class="land"></span></span><span><span class="eyebrow">Next project</span><strong>Entertainia →</strong></span></a><a class="primary" href="../index.html#contact">Get in touch</a></div>
+ </nav>
+</main>
+
+<footer><div class="wrap foot">
+  <span>© 2026 Ahmed Sherif</span>
+  <a href="https://github.com/Ahmedsh505">GitHub <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="https://www.linkedin.com/in/a7med-sherif">LinkedIn <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="#top">Back to top ↑</a>
+</div></footer>
+</body>
+</html>
