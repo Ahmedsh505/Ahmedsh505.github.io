@@ -1,98 +1,10 @@
 <!doctype html>
-<html lang="en">
-<head>
- <meta charset="utf-8">
- <meta name="viewport" content="width=device-width, initial-scale=1">
- <meta name="theme-color" content="#03082e">
- <meta name="robots" content="noindex">
- <title>Entertainia · Payments — Ahmed Sherif</title>
- <meta name="description" content="A ticketing platform with Paymob. I built the checks that determine when a booking qualifies for a refund.">
- <link rel="icon" href="../assets/gamepad.svg" type="image/svg+xml">
- <link rel="preload" as="font" type="font/woff2" href="../assets/jersey-10.woff2" crossorigin>
- <link rel="stylesheet" href="../style.css">
- <link rel="stylesheet" href="../journey.css">
- <link rel="stylesheet" href="../case.css">
- <script src="../journey.js" defer></script>
- <script src="../demo.js" defer></script>
-</head>
-<body class="case entertainia" id="top" data-demo="entertainia">
-<a class="skip" href="#main">Skip to content</a>
-<header class="trail"><nav class="wrap trail-inner" aria-label="Case navigation">
- <a href="../index.html" class="brand" aria-label="Ahmed Sherif home"><svg class="pixelpad" viewBox="0 0 26 16" aria-hidden="true"><path fill="#fff0d1" d="M4 1h6v2h6V1h6v2h2v4h1v4h1v4h-2v1h-4v-2h-2v-2H8v2H6v2H2v-1H0v-4h1V7h1V3h2Z"/><path fill="#161536" d="M6 5h2v2h2v2H8v2H6V9H4V7h2Z"/><path fill="#e25936" d="M19 5h2v2h-2zm-3 3h2v2h-2Z"/></svg><span>Ahmed Sherif</span></a>
- <a href="../index.html#project-entertainia">All projects</a>
- <a href="#demo">Try it</a>
- <a href="../index.html#contact">Contact</a>
-</nav></header>
-<main id="main">
- <article>
-  <header class="splash">
-   <div class="land" aria-hidden="true"></div>
-   <div class="wrap"><div class="title">
-    <p class="eyebrow">DEPI capstone</p>
-    <h1>Entertainia</h1>
-    <p class="hook">Can this ticket be refunded?</p>
-    <p class="summary">A booking and a payment have separate histories. I built a refund workflow that checks both before it accepts a request and tells the customer what amount is eligible.</p>
-    <div class="choices"><a class="primary" href="#demo"><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 1h3v2h3v2h3v2h3v4h-3v2H9v2H6v2H3Z"/></svg>Try a refund</a>
-    <a class="link" href="https://entertainia.runasp.net/">Open platform ↗</a></div>
-   </div></div>
-  </header>
-  <dl class="wrap spec"><div><dt>My work</dt><dd>Checkout, payments & refunds</dd></div><div><dt>Technology</dt><dd>ASP.NET Core 8 MVC, EF Core, Paymob, SendGrid</dd></div></dl>
-
-  <section class="demo" id="demo" aria-labelledby="lab">
-   <div class="wrap split">
-    <div>
-     <p class="eyebrow">Interactive example</p>
-     <h2 id="lab">A ticket worth EGP 500</h2>
-     <p>Use the example rate of 80%. Try a confirmed ticket, an unpaid one or a second request for the same booking.</p>
-     <div class="actions" role="group" aria-label="Try a scenario" hidden>
-       <button type="button" data-action="0">Paid ticket</button><button type="button" data-action="1">Unpaid ticket</button><button type="button" data-action="2">Already pending</button>
-       <button type="button" class="restart">↺ Reset</button>
-     </div>
-     <p class="disclaimer">Sample data only. This example runs in your browser.</p>
-    </div>
-    <div class="instrument">
-     <div class="rail" aria-hidden="true"><b>Payments</b><span></span></div>
-     <div class="screen" data-stage="0"><div class="ticket"><div class="stub"><b>Winter concert</b><div class="price">EGP 500 × 80%</div><strong data-sum>EGP 400</strong></div><div class="barcode"></div></div></div>
-     <div class="feedback" role="status" aria-atomic="true"><strong>Potential refund</strong><p>The payment must qualify before a request can be recorded.</p></div>
-    </div>
-   </div>
-  </section>
-
-  <section class="wrap engineer" id="engineering">
-   <div class="split">
-    <div><h2>A payment is only part of the story</h2></div>
-    <div><p>I integrated Paymob into the booking flow and checked the gateway’s signed callback before updating payment and order status. A return to the browser alone doesn’t establish that a payment went through.</p><p>The refund service checks ownership, confirmation and completed payment. It then checks for a previous request and calculates the amount from a configurable rate.</p></div>
-   </div>
-   <ol class="pipeline"><li><i aria-hidden="true">01</i><strong>Booking</strong><span>Check ownership and confirmation.</span></li><li><i aria-hidden="true">02</i><strong>Payment</strong><span>Require a completed payment.</span></li><li><i aria-hidden="true">03</i><strong>Refund</strong><span>Record one request for review.</span></li></ol>
-   <div class="insight">
-    <div class="file"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7 2 12l5 5m10-10 5 5-5 5M14 3l-4 18"/></svg> RefundService.cs</div>
-    <div><h3>Requested and paid are different states</h3><p>The customer sees a pending refund while the request awaits approval. Keeping that separate from a completed refund avoids telling someone the money is back before the process has finished.</p><details class="logic"><summary>View pseudocode</summary><pre><code><b>verify</b> booking ownership
-<b>require</b> a confirmed booking
-<b>require</b> a completed payment
-<b>reject</b> a duplicate request
-
-amount = payment × refund rate
-<b>save</b> request for review</code></pre></details></div>
-   </div>
-  </section>
-  <section class="proof">
-   <div class="wrap split">
-    <div><p class="eyebrow">Project screens</p><h2>Follow the implementation</h2><p>My work on the capstone included checkout, refunds, role-based access, discount validation and SendGrid notifications. The public repository shows the service and the customer-facing screens.</p>
-    <div class="external"><a class="link" href="https://github.com/Ahmedsh505/Entertainia/blob/main/Service/Services/RefundService.cs">Refund service ↗</a><a class="link" href="https://github.com/Ahmedsh505/Entertainia/tree/main/docs/screenshots">Project gallery ↗</a></div></div>
-    <div class="screens"><button type="button" data-zoom="../assets/events.jpeg" aria-label="Enlarge Event discovery on Entertainia"><img src="../assets/events.jpeg" loading="lazy" alt="Event discovery on Entertainia"><span aria-hidden="true">+</span></button></div>
-   </div>
-  </section>
- </article>
- <nav class="next-case" aria-label="Next project">
-   <div class="wrap"><a class="next retail" href="retail.html"><span class="mini"><span class="land"></span></span><span><span class="eyebrow">Next project</span><strong>Laptop retail →</strong></span></a><a class="primary" href="../index.html#contact">Get in touch</a></div>
- </nav>
-</main>
-<dialog id="picture" aria-label="Project screenshot"><button aria-label="Close screenshot" type="button">×</button><img alt=""></dialog>
-<footer><div class="wrap foot">
-  <span>© 2026 Ahmed Sherif</span>
-  <a href="https://github.com/Ahmedsh505">GitHub <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-  <a href="https://www.linkedin.com/in/a7med-sherif">LinkedIn <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-  <a href="#top">Back to top ↑</a>
-</div></footer>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://ahmedsh505.github.io/work/entertainia.html">
+<title>Entertainia · Payments — Ahmed Sherif</title>
+<script>location.replace("../../work/entertainia.html" + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0;url=../../work/entertainia.html">
+</head><body><a href="../../work/entertainia.html">Open Entertainia · Payments — Ahmed Sherif</a></body></html>

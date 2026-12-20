@@ -1,98 +1,10 @@
 <!doctype html>
-<html lang="en">
-<head>
- <meta charset="utf-8">
- <meta name="viewport" content="width=device-width, initial-scale=1">
- <meta name="theme-color" content="#03082e">
- <meta name="robots" content="noindex">
- <title>Laptop retail · Inventory — Ahmed Sherif</title>
- <meta name="description" content="An inventory and order system for a laptop retailer. I built a single staff approval step for every payment route.">
- <link rel="icon" href="../assets/gamepad.svg" type="image/svg+xml">
- <link rel="preload" as="font" type="font/woff2" href="../assets/jersey-10.woff2" crossorigin>
- <link rel="stylesheet" href="../style.css">
- <link rel="stylesheet" href="../journey.css">
- <link rel="stylesheet" href="../case.css">
- <script src="../journey.js" defer></script>
- <script src="../demo.js" defer></script>
-</head>
-<body class="case retail" id="top" data-demo="retail">
-<a class="skip" href="#main">Skip to content</a>
-<header class="trail"><nav class="wrap trail-inner" aria-label="Case navigation">
- <a href="../index.html" class="brand" aria-label="Ahmed Sherif home"><svg class="pixelpad" viewBox="0 0 26 16" aria-hidden="true"><path fill="#fff0d1" d="M4 1h6v2h6V1h6v2h2v4h1v4h1v4h-2v1h-4v-2h-2v-2H8v2H6v2H2v-1H0v-4h1V7h1V3h2Z"/><path fill="#161536" d="M6 5h2v2h2v2H8v2H6V9H4V7h2Z"/><path fill="#e25936" d="M19 5h2v2h-2zm-3 3h2v2h-2Z"/></svg><span>Ahmed Sherif</span></a>
- <a href="../index.html#project-retail">All projects</a>
- <a href="#demo">Try it</a>
- <a href="../index.html#contact">Contact</a>
-</nav></header>
-<main id="main">
- <article>
-  <header class="splash">
-   <div class="land" aria-hidden="true"></div>
-   <div class="wrap"><div class="title">
-    <p class="eyebrow">Client · In development</p>
-    <h1>Laptop retail</h1>
-    <p class="hook">Paid, but ready to ship?</p>
-    <p class="summary">Two laptops can have the same model name and different serial numbers, conditions and costs. I’m building a backend that keeps those differences visible from inventory through order approval.</p>
-    <div class="choices"><a class="primary" href="#demo"><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 1h3v2h3v2h3v2h3v4h-3v2H9v2H6v2H3Z"/></svg>Try an order</a>
-    <a class="link" href="#engineering">How it works ↓</a></div>
-   </div></div>
-  </header>
-  <dl class="wrap spec"><div><dt>My work</dt><dd>Backend & inventory design</dd></div><div><dt>Technology</dt><dd>C#, ASP.NET Core Web API, EF Core, SQL Server, xUnit</dd></div></dl>
-
-  <section class="demo" id="demo" aria-labelledby="lab">
-   <div class="wrap split">
-    <div>
-     <p class="eyebrow">Interactive example</p>
-     <h2 id="lab">Behind the counter</h2>
-     <p>Choose how a sample order arrives. Send it for review, then approve the order to see when its invoice becomes available.</p>
-     <div class="actions" role="group" aria-label="Try a scenario" hidden>
-       <div class="group" role="group" aria-label="Payment route"><button type="button" data-action="0">Card</button><button type="button" data-action="1">Transfer</button><button type="button" data-action="2">Sales desk</button></div><div class="group" role="group" aria-label="Order actions"><button type="button" data-action="3">Send for review</button><button type="button" data-action="4">Approve order</button></div>
-       <button type="button" class="restart">↺ Reset</button>
-     </div>
-     <p class="disclaimer">Sample data only. This example runs in your browser.</p>
-    </div>
-    <div class="instrument">
-     <div class="rail" aria-hidden="true"><b>Inventory</b><span></span></div>
-     <div class="screen" data-stage="0"><div class="stock"><span class="object"><span class="land"></span></span><div><span>Order 042</span><b data-route>Card payment</b><span data-invoice>Invoice unavailable</span></div></div><div class="tracker"><span>Payment</span><span>Review</span><span>Confirmed</span></div></div>
-     <div class="feedback" role="status" aria-atomic="true"><strong>Payment received</strong><p>Staff approval is still required. Send this order for review.</p></div>
-    </div>
-   </div>
-  </section>
-
-  <section class="wrap engineer" id="engineering">
-   <div class="split">
-    <div><h2>Track the actual machine</h2></div>
-    <div><p>A product listing describes a model. The unit staff pack has its own history. I separated variants, serial tracking and inventory movements so staff can see what is available and how it was acquired.</p><p>Online payment, manual transfer and a sales-assisted order all lead to the same review. Staff must approve the order before it can move into fulfillment.</p></div>
-   </div>
-   <ol class="pipeline"><li><i aria-hidden="true">01</i><strong>Checkout</strong><span>Choose a payment route.</span></li><li><i aria-hidden="true">02</i><strong>Review</strong><span>Wait for staff approval.</span></li><li><i aria-hidden="true">03</i><strong>Confirm</strong><span>Make the invoice available.</span></li></ol>
-   <div class="insight">
-    <div class="file"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7 2 12l5 5m10-10 5 5-5 5M14 3l-4 18"/></svg> OrderStateMachineTests.cs</div>
-    <div><h3>A rule I can test</h3><p>I wrote tests that enumerate the possible starting states and check which one can reach confirmation. Only an order awaiting approval can make that transition. Other tests cover invoices and packing slips before and after approval.</p><details class="logic"><summary>View pseudocode</summary><pre><code><b>when</b> payment or sales review finishes
-  <b>move</b> the order to AwaitingApproval
-
-<b>when</b> staff approve an order
-  <b>require</b> AwaitingApproval
-  <b>confirm</b> the order
-  <b>make</b> the invoice available</code></pre></details></div>
-   </div>
-  </section>
-  <section class="proof">
-   <div class="wrap split">
-    <div><p class="eyebrow">Implementation</p><h2>What’s implemented</h2><p>The catalog, stock movements, checkout and approval logic are implemented in the .NET backend. The client project is still in development. The example uses a fictional order and keeps the retailer’s identity private.</p>
-    </div>
-    <div class="field-notes"><div class="picture"><span class="land" aria-hidden="true"></span></div><div><b>Card payment</b><p>An online payment goes to review.</p></div><div><b>Manual transfer</b><p>Staff review follows payment verification.</p></div><div><b>Sales desk</b><p>A completed sales draft needs the same approval.</p></div></div>
-   </div>
-  </section>
- </article>
- <nav class="next-case" aria-label="Next project">
-   <div class="wrap"><a class="next yathrib" href="yathrib.html"><span class="mini"><span class="land"></span></span><span><span class="eyebrow">Next project</span><strong>Yathrib →</strong></span></a><a class="primary" href="../index.html#contact">Get in touch</a></div>
- </nav>
-</main>
-
-<footer><div class="wrap foot">
-  <span>© 2026 Ahmed Sherif</span>
-  <a href="https://github.com/Ahmedsh505">GitHub <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-  <a href="https://www.linkedin.com/in/a7med-sherif">LinkedIn <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-  <a href="#top">Back to top ↑</a>
-</div></footer>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://ahmedsh505.github.io/work/retail.html">
+<title>Laptop retail · Inventory — Ahmed Sherif</title>
+<script>location.replace("../../work/retail.html" + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0;url=../../work/retail.html">
+</head><body><a href="../../work/retail.html">Open Laptop retail · Inventory — Ahmed Sherif</a></body></html>

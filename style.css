@@ -58,10 +58,6 @@ img{display:block;width:100%;height:auto}
 .primary:focus-visible,.cv:focus-visible{outline-offset:10px;outline-color:white}
 .pixelpad{width:36px;height:24px}
 .eyebrow{font:500 13px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--bright)}
-.taqwa-art{display:grid;place-items:center;position:relative;overflow:hidden;isolation:isolate;background:#133c39;color:#ffe7ae}
-.taqwa-art:before,.taqwa-art:after{content:"";position:absolute;top:10%;height:154%;width:80%;z-index:-1;border:1px solid #e0c98a66;border-radius:50% 50% 0 0}
-.taqwa-art:after{top:19%;width:66%;border-color:#e0c98a40}
-.taqwa-art span{font-family:Georgia,serif;font-weight:400}
 footer{background:var(--deep)}
 .foot{display:flex;align-items:center;gap:6px clamp(16px,2.4vw,40px);min-height:106px;flex-wrap:wrap;color:var(--soft);font-size:15px}
 .foot span{margin-right:auto}

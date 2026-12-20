@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Ahmed Sherif · Portfolio comparison</title>
-<link rel="icon" href="expedition/assets/gamepad.svg" type="image/svg+xml">
-<link rel="stylesheet" href="expedition/style.css">
+<link rel="icon" href="./assets/gamepad.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
 <style>
 body{background:#080d28;color:var(--ink);padding:0 clamp(16px,2vw,40px) 32px}
 header,.chooser,.sizes,.tabs,section>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -62,15 +62,15 @@ body.phone section{max-width:390px;width:100%}
  </div>
 </header>
 <main>
- <div class="tabs" role="group" aria-label="Portfolio version"><button aria-pressed="false">Current</button><button aria-pressed="true">New preview</button></div>
+ <div class="tabs" role="group" aria-label="Portfolio version"><button aria-pressed="false">Original</button><button aria-pressed="true">Main portfolio</button></div>
  <div class="pair">
  <section>
-  <div><h2>Current</h2><a target="_blank" rel="noopener" href="./index.html">Open current ↗</a></div>
-  <div class="stage"><iframe title="Current portfolio" src="./index.html#about"></iframe></div>
+  <div><h2>Original</h2><a target="_blank" rel="noopener" href="classic/index.html">Open original ↗</a></div>
+  <div class="stage"><iframe title="Original portfolio" src="classic/index.html#about"></iframe></div>
  </section>
  <section>
-  <div><h2>New preview</h2><a target="_blank" rel="noopener" href="expedition/index.html">Open preview ↗</a></div>
-  <div class="stage"><iframe title="New portfolio preview" src="expedition/index.html#about"></iframe></div>
+  <div><h2>Main portfolio</h2><a target="_blank" rel="noopener" href="./index.html">Open portfolio ↗</a></div>
+  <div class="stage"><iframe title="Main portfolio" src="./index.html#about"></iframe></div>
  </section>
  </div>
  <small>Scroll inside either preview. Use the menu above to bring both versions to the same section.</small>
@@ -81,9 +81,9 @@ function change(){
  const target=jump.value
  const file=target.startsWith('work/')?target:'index.html'+target
  const newPage=target==='work/daftar.html'
- document.querySelector('h2').textContent=newPage?'Current · No Daftar case':'Current'
+ document.querySelector('h2').textContent=newPage?'Original · No Daftar case':'Original'
  frames.forEach((f,i)=>{
-  const path=i?'expedition/'+file:'./'+(newPage?'index.html#work':file)
+  const path=i?'./'+file:'classic/'+(newPage?'index.html#work':file)
   links[i].href=path
   f.src=path
  })
